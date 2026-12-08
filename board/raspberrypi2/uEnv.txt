@@ -1,0 +1,6 @@
+# Force U-Boot to use the firmware's patched Device Tree address
+fdt_high=ffffffff
+fdt_addr=2eff8100
+
+# Tell the boot script or bootflow to skip loading an external DTB
+fdt_addr_r=2eff8100

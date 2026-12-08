@@ -1,0 +1,33 @@
+# Please note that this is only a sample, we recommend you to change it to fit
+# your needs.
+# You should override this file using BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE.
+# See http://buildroot.org/manual.html#rootfs-custom
+# and http://elinux.org/RPiconfig for a description of config.txt syntax
+
+start_file=start.elf
+fixup_file=fixup.dat
+
+kernel=u-boot.bin
+
+# To use an external initramfs file
+#initramfs rootfs.cpio.gz
+
+#enabling UART console
+enable_uart=1
+
+# Disable overscan assuming the display supports displaying the full resolution
+# If the text shown on the screen disappears off the edge, comment this out
+disable_overscan=1
+
+# Enable SoC I2C-1 Controller
+dtparam=i2c_arm=on
+
+# Load custom GPIO overlay
+dtoverlay=my_gpio_device
+dtoverlay=my_i2c_eeprom
+
+l How much memory in MB to assign to the GPU on Pi models having
+# 256, 512 or 1024 MB total memory
+gpu_mem_256=100
+gpu_mem_512=100
+gpu_mem_1024=100
