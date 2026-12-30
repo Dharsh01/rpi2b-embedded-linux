@@ -1,0 +1,49 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2709";
+
+	fragment@0 {
+		target = <&i2c1>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+
+			my_eeprom: eeprom@50 {
+				compatible = "gemini,i2c-eeprom-driver";
+				reg = <0x50>;
+				status = "okay";
+
+				#address-cells = <1>;
+				#size-cells = <1>;
+
+				/* Cell 1: 16-byte Cartridge Header (Serial/Region) */
+				cartridge_id: id@0 {
+					reg = <0x00 0x10>;
+				};
+
+				/* Cell 2: 4-byte Ink Droplet / Usage Counter */
+				ink_level: ink@10 {
+					reg = <0x10 0x04>;
+				};
+
+			};
+		};
+	};
+		
+		fragment@1 {
+			target-path = "/";
+			__overlay__ {
+				cartridge_reader {
+					compatible = "custom,nvmem-consumer-test";
+					nvmem-cells = <&cartridge_id>, <&ink_level>;
+					nvmem-cell-names = "id", "ink";
+			};
+		};
+	};
+};
+
+
+

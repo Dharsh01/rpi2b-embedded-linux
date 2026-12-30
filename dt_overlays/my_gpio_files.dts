@@ -1,0 +1,21 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2710";
+
+    fragment@0 {
+        target-path = "/soc";
+        __overlay__ {
+            my_custom_device {
+                compatible = "gemini,pi-gpio-driver";
+		ir-gpios = <&gpio 4 0>;
+                led-gpios = <&gpio 21 0>;
+
+		interrupt-parent = <&gpio>;
+		interrupts = <4 3>;
+                status = "okay";
+            };
+        };
+    };
+};
